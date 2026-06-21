@@ -1,19 +1,22 @@
 <script setup >
 import { Link, Head } from '@inertiajs/vue3';
+import HomeController from '@/actions/App/Http/Controllers/HomeController';
 import { index } from '@/actions/App/Http/Controllers/ProjectController';
 import { computed } from 'vue';
 import { ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
-import Philosophy from '@/pages/Philosophy.vue';
-import { philosophy } from '@/routes';
-import menu from '@/components/menu.vue';
+import SkillsController from '@/actions/App/Http/Controllers/SkillsController';
 import Menu from '@/components/menu.vue';
 import lightMode from '@/components/lightMode.vue';
 
 //get current url 
 const page = computed(() => {
-   return usePage().url
+    // console.log(usePage().url)
+    // console.log(SkillsController.index())
+    return usePage().url
 });
+
+
 
 
 
@@ -37,6 +40,7 @@ const toggeLight = () => {
         // document.documentElement.classList.add('bg-black');
     }
 
+    
     //reverse
     light.value = !light.value;
 }
@@ -46,7 +50,7 @@ const toggeLight = () => {
 
 <template>
 <Head :title="$page.component"></Head>
-<div class="">
+<div class="flex flex-col min-h-screen">
     <header>
         <nav class="bg-black/10 text-white py-5 flex justify-between items-center border-b border-white/40">
             <div class="flex justify-between items-center w-7xl mx-auto">
@@ -55,10 +59,10 @@ const toggeLight = () => {
                     <p class="font-extrabold font-mono  text-xl">SAM AL JABOURY</p>
                 </div>
                 <div class="hidden md:visbile md:flex  md:gap-4 font-mono font-bold text-white text-[0.8em]">
-                    <Link href="/" :class="[ 'hover:text-green-400 hover:scale-110',page == '/'  ? 'border-b border-white': 'border-b-0']" >Home</Link>
-                    <Link :href="index.url()" :class="['hover:text-green-400 hover:scale-110' ,page == index.url()  ? 'border-b border-white': 'border-b-0']">Projects</Link>
-                    <Link :href="philosophy.url()" :class="['hover:text-green-400 hover:scale-110' ,page == philosophy.url()  ? 'border-b border-white': 'border-b-0']">Philosophy</Link>
-                    <Link href="/contact" :class="['hover:text-green-400 hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">Contact</Link>
+                    <Link prefetch :href="HomeController.index()" :class="[ 'hover:text-green-400 hover:scale-110',page == '/'  ? 'border-b border-white': 'border-b-0']" >HOME</Link>
+                    <Link prefetch :href="index.url()" :class="['hover:text-green-400 hover:scale-110', page == index.url()  ? 'border-b border-white': 'border-b-0']">PROJECTS</Link>
+                    <Link prefetch :href="SkillsController.index()" :class="['hover:text-green-400 hover:scale-110', page == SkillsController.index().url  ? 'border-b border-white': 'border-b-0']">STACK</Link>
+                    <Link href="/contact" :class="['hover:text-green-400 hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">CONTACTS</Link>
                 </div>
                 <div class="md:hidden visible">bruh i work for small screens</div>
                 <div class="flex">
@@ -72,14 +76,30 @@ const toggeLight = () => {
         </nav>
     </header>
 
-    <main class="">
+    <main class="grow">
         
         <slot />
     </main>
 
-    <footer>
+    <footer class="">
+
+        <div class="flex md:justify-between md:flex-row flex-col gap-3 md:gap-0 items-center  bg-white/5 p-10 py-15 ">
+            <!-- info -->
+            <div>
+                <p class="text-white font-bold text-xl">SAM AL JABOURY</p>
+                <p class="text-[12px]">@ 2026 SAM AL JABOURY</p>
+            </div>
+
+            <!-- links -->
+            <div class="flex gap-6">
+                <a href="https://github.com/Samswrld02">GITHUB</a>
+                <a href="">LINKEDIN</a>
+                <a href="">EMAIL</a>
+            </div>
+        </div>
 
     </footer>
+    </div>
 
-</div>
+
 </template>

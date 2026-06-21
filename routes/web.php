@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PhilosophyController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SkillsController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -14,10 +16,8 @@ Route::get('/about', function () {
     return Inertia::render('About');
 });
 
-Route::get('/', function () {
-    // Auth::login(User::find(1));
-    return Inertia::render('Home', ['user' => 'bruuh']);
-});
+Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
 Route::get('/philosophy', [PhilosophyController::class, 'index'])->name('philosophy');
+Route::get('/Skills', [SkillsController::class, 'index']);
