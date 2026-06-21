@@ -1,0 +1,85 @@
+<script setup >
+import { Link, Head } from '@inertiajs/vue3';
+import { index } from '@/actions/App/Http/Controllers/ProjectController';
+import { computed } from 'vue';
+import { ref } from 'vue';
+import { usePage } from '@inertiajs/vue3';
+import Philosophy from '@/pages/Philosophy.vue';
+import { philosophy } from '@/routes';
+import menu from '@/components/menu.vue';
+import Menu from '@/components/menu.vue';
+import lightMode from '@/components/lightMode.vue';
+
+//get current url 
+const page = computed(() => {
+   return usePage().url
+});
+
+
+
+const activeMenu = ref(false);
+//toggle menu
+const handleMenu = () => {
+    activeMenu.value = !activeMenu.value
+};
+
+//handle light mode
+const light = ref(false);
+
+const toggeLight = () => {
+    
+    console.log(light.value);
+
+    if (!light.value) {
+        document.documentElement.setAttribute('data-theme', 'pastel')
+    }  else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        // document.documentElement.classList.add('bg-black');
+    }
+
+    //reverse
+    light.value = !light.value;
+}
+
+
+</script>
+
+<template>
+<Head :title="$page.component"></Head>
+<div class="">
+    <header>
+        <nav class="bg-black/10 text-white py-5 flex justify-between items-center border-b border-white/40">
+            <div class="flex justify-between items-center w-7xl mx-auto">
+                <div class="ml-5 flex items-center gap-2">
+                    <img src="/images/svg/terminal.svg">
+                    <p class="font-extrabold font-mono  text-xl">SAM AL JABOURY</p>
+                </div>
+                <div class="hidden md:visbile md:flex  md:gap-4 font-mono font-bold text-white text-[0.8em]">
+                    <Link href="/" :class="[ 'hover:text-green-400 hover:scale-110',page == '/'  ? 'border-b border-white': 'border-b-0']" >Home</Link>
+                    <Link :href="index.url()" :class="['hover:text-green-400 hover:scale-110' ,page == index.url()  ? 'border-b border-white': 'border-b-0']">Projects</Link>
+                    <Link :href="philosophy.url()" :class="['hover:text-green-400 hover:scale-110' ,page == philosophy.url()  ? 'border-b border-white': 'border-b-0']">Philosophy</Link>
+                    <Link href="/contact" :class="['hover:text-green-400 hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">Contact</Link>
+                </div>
+                <div class="md:hidden visible">bruh i work for small screens</div>
+                <div class="flex">
+                    <div  class="mr-5 relative ">
+                        <a  @mouseover="handleMenu" class="btn border border-white/30 h-6 text-[0.8em] rounded-none bg-black/10 ">Menu</a>
+                        <Menu v-on:closeMenu="handleMenu" :class="['z-3 absolute top-[100%]', !activeMenu ? 'hidden' : 'visible']"></Menu>
+                    </div>
+                    <lightMode v-on:toggleLight="toggeLight" ></lightMode>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="">
+        
+        <slot />
+    </main>
+
+    <footer>
+
+    </footer>
+
+</div>
+</template>
