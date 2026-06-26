@@ -12,4 +12,5 @@ createInertiaApp({
         showSpinner: true
     },
     layout: () => Layout,
+
 });

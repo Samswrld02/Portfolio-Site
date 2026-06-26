@@ -50,34 +50,34 @@ onUnmounted(() => {
         <div class="flex flex-col md:flex-row md:justify-center w-fit md:w-full mx-auto  border border-white/30 border-x-transparent ">
             <!-- group 1 -->
             <div class=" md:border-r px-3 py-3  border-r-white/20">
-                <h1 class="text-xs mt-4">01. CORE FRAMEWORKS</h1>
+                <h1 class="mt-4">01. CORE FRAMEWORKS</h1>
                 <div class="flex flex-col  gap-10 my-10">
                     <SkillCard  class="">
                         <h1 class="text-sm">LARAVEL</h1>
-                        <p>The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
+                        <p class="text-sm">The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
                     </SkillCard>
                     <SkillCard class="">
                         <h1 class="text-sm">VUE.JS</h1>
-                        <p>The Progressive Javascript Framework. Architechting reactive UIs with Composition API</p>
+                        <p class="text-sm">The Progressive Javascript Framework. Architechting reactive UIs with Composition API</p>
                     </SkillCard>
                     <SkillCard class="">
                         <h1 class="text-sm">INERTIA.JS</h1>
-                        <p>The Modern Monolith bridge. Routing and state management between server and client.</p>
+                        <p class="text-sm">The Modern Monolith bridge. Routing and state management between server and client.</p>
                     </SkillCard>
                 </div>
             </div>
 
             <!-- group 2 -->
             <div class="py-3 px-3  md:border-r  border-r-white/20">
-                <h1 class="text-xs mt-4">02. DESIGN & STYLING</h1>
+                <h1 class=" mt-4">02. DESIGN & STYLING</h1>
                 <div class="flex flex-col  gap-10 my-10">
                     <SkillCard class="grow">
                         <h1 class="text-sm">TAILWIND CSS</h1>
-                        <p>The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
+                        <p class="text-sm">The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
                     </SkillCard>
                     <SkillCard class="grow-2">
                         <h1 class="text-sm">LARAVEL</h1>
-                        <p>The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
+                        <p class="text-sm">The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
                     </SkillCard>
                     
                     <div class="grow"></div>
@@ -86,19 +86,19 @@ onUnmounted(() => {
 
             <!-- group-3 -->
             <div class="px-3 py-3 ">
-                <h1 class="text-xs mt-4">03. INFRA & CI/CD</h1>
+                <h1 class="mt-4">03. INFRA & CI/CD</h1>
                     <div class="flex flex-col  gap-10 my-10">
                         <SkillCard class="">
                             <h1 class="text-sm">DOCKER</h1>
-                            <p>The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
+                            <p class="text-sm">The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
                         </SkillCard>
                         <SkillCard class="">
                             <h1 class="text-sm">GITHUB ACTIONS</h1>
-                            <p>The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
+                            <p class="text-sm">The PHP Framework for Web Artisans. Handling backend logic, security and API layers.</p>
                         </SkillCard>
                         <SkillCard class="w-full">
                             <h1 class="text-xs">SYSTEM_LOG</h1>
-                            <p class="text-xs text-green-600">{{ currentText}}{{space ? ' _' : ''}}</p>
+                            <p class="text-sm text-green-600">{{ currentText}}{{space ? ' _' : ''}}</p>
                         </SkillCard>
                     </div>
             </div>

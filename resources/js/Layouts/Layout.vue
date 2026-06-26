@@ -8,6 +8,8 @@ import { usePage } from '@inertiajs/vue3';
 import SkillsController from '@/actions/App/Http/Controllers/SkillsController';
 import Menu from '@/components/menu.vue';
 import lightMode from '@/components/lightMode.vue';
+import avatar from '@/components/avatar.vue';
+import MobileNav from '@/components/mobileNav.vue';
 
 //get current url 
 const page = computed(() => {
@@ -52,25 +54,26 @@ const toggeLight = () => {
 <Head :title="$page.component"></Head>
 <div class="flex flex-col min-h-screen">
     <header>
-        <nav class="bg-black/10 text-white py-5 flex justify-between items-center border-b border-white/40">
-            <div class="flex justify-between items-center w-7xl mx-auto">
-                <div class="ml-5 flex items-center gap-2">
+        <nav class="bg-black/10 text-white py-5  border-b border-white/40"">
+            <div class="flex items-center justify-between md:px-10 px-3 w-full">
+                <MobileNav class=" md:flex ml-3 md:hidden "></MobileNav>
+                <div class=" justify-center md:justify-none  flex items-center gap-2">
                     <img src="/images/svg/terminal.svg">
                     <p class="font-extrabold font-mono  text-xl">SAM AL JABOURY</p>
                 </div>
-                <div class="hidden md:visbile md:flex  md:gap-4 font-mono font-bold text-white text-[0.8em]">
+                <div class="hidden md:visbile md:flex  md:gap-4 font-mono font-bold text-white text-[0.9em]">
                     <Link prefetch :href="HomeController.index()" :class="[ 'hover:text-green-400 hover:scale-110',page == '/'  ? 'border-b border-white': 'border-b-0']" >HOME</Link>
                     <Link prefetch :href="index.url()" :class="['hover:text-green-400 hover:scale-110', page == index.url()  ? 'border-b border-white': 'border-b-0']">PROJECTS</Link>
                     <Link prefetch :href="SkillsController.index()" :class="['hover:text-green-400 hover:scale-110', page == SkillsController.index().url  ? 'border-b border-white': 'border-b-0']">STACK</Link>
                     <Link href="/contact" :class="['hover:text-green-400 hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">CONTACTS</Link>
                 </div>
-                <div class="md:hidden visible">bruh i work for small screens</div>
-                <div class="flex">
-                    <div  class="mr-5 relative ">
+                <div class=" md:flex flex gap-4 justify-center md:justify-none">
+                    <div  class="mr-5 relative hidden md:visible ">
                         <a  @mouseover="handleMenu" class="btn border border-white/30 h-6 text-[0.8em] rounded-none bg-black/10 ">Menu</a>
                         <Menu v-on:closeMenu="handleMenu" :class="['z-3 absolute top-[100%]', !activeMenu ? 'hidden' : 'visible']"></Menu>
                     </div>
                     <lightMode v-on:toggleLight="toggeLight" ></lightMode>
+                    <avatar url="https://github.com/shadcn.png"></avatar>
                 </div>
             </div>
         </nav>
