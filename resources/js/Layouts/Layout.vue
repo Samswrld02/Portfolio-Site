@@ -36,9 +36,9 @@ const toggeLight = () => {
     console.log(light.value);
 
     if (!light.value) {
-        document.documentElement.setAttribute('data-theme', 'pastel')
+        document.documentElement.setAttribute('data-theme', 'silk')
     }  else {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'black');
         // document.documentElement.classList.add('bg-black');
     }
 

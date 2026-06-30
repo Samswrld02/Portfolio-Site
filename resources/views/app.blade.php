@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="bg-black/50">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="black">
 
 <head>
     <meta charset="utf-8">
