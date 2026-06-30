@@ -5,11 +5,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PhilosophyController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SkillsController;
-use App\Http\Controllers\UserController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use App\Models\User;
 
 // Route::inertia('/', 'Welcome')->name('home');
 
@@ -24,4 +21,4 @@ Route::get('/philosophy', [PhilosophyController::class, 'index'])->name('philoso
 Route::get('/Skills', [SkillsController::class, 'index']);
 Route::get('/Dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-include "auth.php";
+include 'auth.php';

@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class RegistrationRequest extends FormRequest
 {
@@ -27,7 +26,7 @@ class RegistrationRequest extends FormRequest
             'name' => ['required', 'alpha_dash'],
             'email' => ['required', 'email', 'unique:App\Models\User,email'],
             'password' => ['required', 'min:6'],
-            'passwordConfirm' => ['required', 'same:password']
+            'passwordConfirm' => ['required', 'same:password'],
         ];
     }
 }

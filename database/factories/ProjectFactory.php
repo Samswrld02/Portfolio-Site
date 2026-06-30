@@ -20,7 +20,7 @@ class ProjectFactory extends Factory
         return [
             'title' => fake()->text(50),
             'description' => fake()->text(200),
-            'url' => fake()->url()
+            'url' => fake()->url(),
         ];
     }
 }

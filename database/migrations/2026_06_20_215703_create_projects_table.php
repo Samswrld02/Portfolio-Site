@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('title', length:100);
+            $table->string('title', length: 100);
             $table->text('description');
-            $table->string('url', length:200);
+            $table->string('url', length: 200);
             $table->string('image_path')->nullable();
             $table->timestamps();
         });
