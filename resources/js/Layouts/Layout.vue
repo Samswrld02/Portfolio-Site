@@ -18,8 +18,17 @@ const page = computed(() => {
     return usePage().url
 });
 
+const user = computed(() => {return usePage().props.auth?.user?.name});
 
-
+//handle dashboard
+const auth = computed(() => {
+    if (usePage().props.auth?.user) {
+        return usePage().props.auth.user;
+    }
+    else {
+        return false
+    };
+})
 
 
 const activeMenu = ref(false);
@@ -41,12 +50,9 @@ const toggeLight = () => {
         document.documentElement.setAttribute('data-theme', 'black');
         // document.documentElement.classList.add('bg-black');
     }
-
-    
     //reverse
     light.value = !light.value;
 }
-
 
 </script>
 
@@ -56,7 +62,7 @@ const toggeLight = () => {
     <header>
         <nav class="bg-black/10 text-white py-5  border-b border-white/40"">
             <div class="flex items-center justify-between md:px-10 px-3 w-full">
-                <MobileNav class=" md:flex ml-3 md:hidden "></MobileNav>
+                <MobileNav :auth="auth" class=" md:flex ml-3 md:hidden "></MobileNav>
                 <div class=" justify-center md:justify-none  flex items-center gap-2">
                     <img src="/images/svg/terminal.svg">
                     <p class="font-extrabold font-mono  text-xl">SAM AL JABOURY</p>
@@ -66,8 +72,13 @@ const toggeLight = () => {
                     <Link prefetch :href="index.url()" :class="['hover:text-green-400 hover:scale-110', page == index.url()  ? 'border-b border-white': 'border-b-0']">PROJECTS</Link>
                     <Link prefetch :href="SkillsController.index()" :class="['hover:text-green-400 hover:scale-110', page == SkillsController.index().url  ? 'border-b border-white': 'border-b-0']">STACK</Link>
                     <Link href="/contact" :class="['hover:text-green-400 hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">CONTACTS</Link>
+                    <Link v-if="auth"  href="/Dashboard" :class="['hover:text-green-400 hover:scale-110' ,page == '/Dashboard'  ? 'border-b border-white': 'border-b-0']">DASHBOARD</Link>
                 </div>
-                <div class=" md:flex flex gap-4 justify-center md:justify-none">
+                <div class=" md:flex flex gap-4 justify-center items-center md:justify-none">
+                    <!-- display name of logged in user -->
+                     <div>
+                        <p v-if="user">Welcome: {{ user }}</p>
+                     </div>
                     <div  class="mr-5 relative hidden md:visible ">
                         <a  @mouseover="handleMenu" class="btn border border-white/30 h-6 text-[0.8em] rounded-none bg-black/10 ">Menu</a>
                         <Menu v-on:closeMenu="handleMenu" :class="['z-3 absolute top-[100%]', !activeMenu ? 'hidden' : 'visible']"></Menu>

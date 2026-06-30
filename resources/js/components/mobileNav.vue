@@ -15,6 +15,10 @@
         return usePage().url
     });
 
+    defineProps({
+        auth: Object
+    });
+
 
 
 
@@ -37,6 +41,7 @@
             <li><Link prefetch :href="index.url()" :class="['hover:text-green-400 rounded-none  hover:scale-110', page == index.url()  ? 'border-b border-white': 'border-b-0']">PROJECTS</Link></li>
             <li><Link prefetch :href="SkillsController.index()" :class="['hover:text-green-400 rounded-none  hover:scale-110', page == SkillsController.index().url  ? 'border-b border-white': 'border-b-0']">STACK</Link></li>
             <li><Link href="/contact" :class="['hover:text-green-400 rounded-none  hover:scale-110' ,page == '/contact'  ? 'border-b border-white': 'border-b-0']">CONTACTS</Link></li>
+            <li><Link v-if="auth"  href="/Dashboard" :class="['hover:text-green-400 hover:scale-110' ,page == '/Dashboard'  ? 'border-b border-white': 'border-b-0']">DASHBOARD</Link></li>
         </ul>
     </div>
     </div>

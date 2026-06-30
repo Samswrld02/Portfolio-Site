@@ -40,10 +40,6 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
-            ],
-            'flash' => [
-                'succes' => fn () => $request->session()->get('succes'),
-                'error' => fn () => $request->session()->get('error')
             ]
         ];
     }
