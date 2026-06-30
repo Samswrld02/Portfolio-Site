@@ -1,5 +1,5 @@
 <script setup></script>
 
 <template>
-    <button class="btn border bg-black/80 border-white/20"><slot/></button>
+    <button class="btn border border-white/20 bg-black/80"><slot /></button>
 </template>
